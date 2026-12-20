@@ -4,7 +4,7 @@ A fictional Thai chat walkthrough. Open `index.html` in a modern browser or visi
 
 ## Try it
 
-Choose a scenario, advance the conversation, and explore the private support prompt. You can dismiss it, view help options, or simulate blocking the conversation. Reset to try another scenario. The presenter controls sit beside the chat on desktop and above it on mobile.
+Select **เปิดข้อความถัดไป** below the chat to advance the conversation and explore the private support prompt. Change the scenario or reset using the secondary controls. You can dismiss it, view help options, or simulate blocking the conversation. Reset to try another scenario. The presenter controls sit beside the chat on desktop and above it on mobile.
 
 ## Scope
 
