@@ -1,60 +1,159 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Child Shield — Interactive Demo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Child Shield | Chat walkthrough</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;color:#173c30;background:#f2f6f1;line-height:1.6}*{box-sizing:border-box}body{margin:0}header{background:#123f30;color:white;padding:18px max(5vw,18px);display:flex;align-items:center;gap:12px}header strong{font-size:22px}header span{margin-left:auto;border:1px solid #9abcaa;border-radius:20px;padding:3px 12px;font-size:12px}main{max-width:1000px;margin:auto;padding:24px 18px}h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0}h2{font-size:19px;margin:0 0 12px}.eyebrow{font-size:12px;letter-spacing:.13em;color:#39734d;font-weight:700}.panel{background:white;border:1px solid #d5e4d8;border-radius:16px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tabs,.buttons,.steps{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;font-weight:600;border:1px solid #afc6b6;background:white;color:#20543b;border-radius:10px;padding:9px 14px;cursor:pointer}button[aria-pressed=true],#run{background:#17613d;color:white;border-color:#17613d}button:focus-visible,textarea:focus-visible{outline:3px solid #b78528;outline-offset:2px}textarea{width:100%;font:inherit;color:inherit;border:1px solid #a9bfae;border-radius:10px;padding:12px;resize:vertical}label{display:block;font-weight:600;margin:12px 0 4px}.muted,footer{font-size:14px;color:#50685b}.result{background:#eaf3e8;border-radius:12px;padding:18px;font-weight:700}.steps span{background:#eef4ee;padding:4px 9px;border-radius:8px;font-size:13px}.media svg{width:100%;max-height:160px}.media audio{width:100%}.motion{animation:pulse 2s infinite alternate}@keyframes pulse{to{opacity:.45}}@media(prefers-reduced-motion:reduce){.motion{animation:none}}footer{text-align:center;padding:18px}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}.panel{padding:15px}}
+/* Hallmark · Child Shield · chat walkthrough · green, paper, ink · responsive app */
+:root{
+ --ink:#182d25;--muted:#4d6056;--forest:#174c37;--green:#226746;--light:#e5f1e7;
+ --paper:#f4f6f2;--white:#fff;--line:#cedbd0;--chat:#eaf1e8;--bubble:#fff;
+ --mine:#d4ead9;--warn:#694410;--warnbg:#fff4dc;--focus:#a06414;
+ --font:system-ui,-apple-system,"Noto Sans Thai",sans-serif;
+ color-scheme:light;
+}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{font-family:var(--font);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55}
+button,input,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:8px 14px;font-weight:600}
+button:hover{border-color:var(--green)}button:active{background:var(--light)}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.primary{background:var(--forest);border-color:var(--forest);color:var(--white)}.primary:hover{background:var(--green);color:var(--white)}
+header{border-bottom:1px solid var(--line);background:var(--white)}
+.bar{max-width:1100px;margin:auto;min-height:62px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;letter-spacing:-.04em;color:var(--forest)}
+.brand svg{width:29px;height:32px;flex:none}.tag,.small{font-size:14px;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:30px 24px 40px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);line-height:1.3;letter-spacing:-.035em}h2{font-size:20px;line-height:1.4}
+.intro{margin-bottom:22px}.intro p{margin-top:5px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:24px;align-items:start}
+.messenger{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--white)}
+.chathead{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--white);border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--light);color:var(--forest);display:grid;place-items:center;font-weight:750;flex:none}
+.chatname{font-weight:700}.chathead .small{line-height:1.3}
+.headbutton{margin-left:auto;border:0;padding:8px;display:grid;place-items:center;min-width:44px}.headbutton svg,.brand svg,.support-icon svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.headbutton svg{width:22px;height:22px}
+.thread{background:var(--chat);padding:18px;min-height:300px;max-height:440px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.date{align-self:center;font-size:13px;color:var(--muted);padding:3px 10px;background:var(--white);border-radius:20px;margin-bottom:3px}
+.msg{max-width:86%;align-self:flex-start;background:var(--bubble);padding:9px 13px;border-radius:14px 14px 14px 3px;overflow-wrap:anywhere;line-height:1.6}
+.msg.mine{align-self:flex-end;background:var(--mine);border-radius:14px 14px 3px 14px}
+.msg span{display:block}.msg time{display:block;text-align:right;font-size:12px;color:var(--muted);line-height:1.3;margin-top:3px}
+.support{background:var(--warnbg);border-top:1px solid var(--line);padding:15px 18px;color:var(--ink)}
+.support-title{display:flex;align-items:center;gap:9px;font-weight:750;color:var(--warn)}
+.support-icon svg{width:22px;height:22px;display:block}.support p{font-size:15px;margin:5px 0 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:15px}
+.composer{padding:12px 14px;display:flex;gap:8px;border-top:1px solid var(--line);background:var(--white)}
+.composer input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--ink);background:var(--white)}
+.side{padding:19px 0}.side h2{margin-bottom:5px}.side>p{color:var(--muted);font-size:15px}
+.field{margin-top:18px}.field label{display:block;font-weight:650;margin-bottom:5px}
+select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:8px 10px}
+.side .actions{margin-top:12px}.side .actions .primary{flex:1}
+.controls{display:block}.rule{border-top:1px solid var(--line);margin:22px 0 14px}
+details{font-size:15px;color:var(--muted)}summary{cursor:pointer;font-weight:650;color:var(--forest);min-height:44px;display:list-item;align-content:center}
+details p{margin:6px 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--ink);background:var(--light);padding:10px;border-radius:8px}
+.notice{margin-top:12px;font-size:14px;color:var(--muted);min-height:22px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);max-width:min(440px,calc(100% - 32px));padding:20px}
+dialog::backdrop{background:color-mix(in srgb,var(--ink) 42%,transparent)}dialog p{margin:8px 0 15px}dialog .actions{justify-content:flex-end}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:760px){.bar{padding:8px 16px}.tag{font-size:12px}main{padding:18px 12px 28px}.workspace{display:flex;flex-direction:column;gap:10px}.workspace>*{width:100%}.side{display:contents}.controls{order:0;width:100%;padding:0 4px 8px}.messenger{order:1;width:100%}.technical{order:2;width:100%;padding:0 4px}.controls .field{margin-top:8px}.controls .actions{margin-top:8px}.controls .notice{margin-top:4px}.intro{margin-bottom:14px}.thread{min-height:245px;max-height:360px;padding:12px}.side{padding:8px 4px}.chathead,.support{padding:12px}.composer{padding:10px}.actions button{flex:1}.msg{max-width:90%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><strong>◈ Child Shield</strong><span>Interactive demo</span></header>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2 25 6v9c0 7-5 12-11 15C8 27 3 22 3 15V6z"/><path d="m9 15 3 3 7-8"/></svg>Child Shield</div><span class="tag">Interactive demo</span></div></header>
 <main>
-<p class="eyebrow">ON-DEVICE CONCEPT</p>
-<h1>ลองเส้นทางการช่วยเหลือ</h1>
-<p>เลือกตัวอย่างสมมติและดูการประเมินข้อความในเบราว์เซอร์ โดยไม่ต้องติดตั้งโปรแกรม</p>
-<section class="panel"><h2>1 · เลือกรูปแบบ</h2><div class="tabs" id="tabs" role="group" aria-label="รูปแบบสื่อ"></div><p id="mode" class="muted"></p></section>
-<div class="grid">
-<section class="panel"><h2>2 · ทดลองตัวอย่าง</h2><div id="media" class="media"></div><label for="sample">ข้อความสมมติสำหรับประเมิน</label><textarea id="sample" maxlength="1000" rows="5"></textarea><div class="buttons"><button id="run">ประเมินตัวอย่าง</button><button id="normal">ข้อความทั่วไป</button></div><p class="muted">ใช้เฉพาะข้อมูลสมมติ</p></section>
-<section class="panel" aria-live="polite"><h2>3 · ผลทดลอง</h2><div class="result" id="result">ยังไม่ได้ประเมิน</div><p class="muted" id="detail">ไม่มีการส่งแจ้งเตือนผู้ดูแล</p><div class="steps"><span>รับข้อความ</span><span>จำแนก</span><span>แสดงผล</span></div><button id="help" hidden>ดูทางเลือกช่วยเหลือ</button><p id="helptext" hidden>หยุดการสนทนา บล็อกหรือรายงานในแอปต้นทาง และเลือกคุยกับผู้ใหญ่ที่ไว้ใจได้</p></section>
+<div class="intro"><h1>เมื่อแชทเริ่มน่าอึดอัด</h1><p>ลองเดินเรื่องในแชทสมมติ แล้วเลือกทางช่วยเหลือด้วยตัวเอง</p></div>
+<div class="workspace">
+<section class="messenger" aria-label="แชทสมมติ">
+ <div class="chathead"><div class="avatar" aria-hidden="true">น</div><div><div class="chatname">นัท</div><div class="small" id="chatstatus">แชทสมมติ</div></div>
+ <button class="headbutton" id="menu" aria-label="ตัวเลือกการสนทนา"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+ <div class="thread" id="thread" role="log" aria-label="ข้อความสนทนา" aria-live="polite"><span class="date">วันนี้</span></div>
+ <div class="support" id="support" hidden>
+ <div class="support-title"><span class="support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z"/><path d="M12 9v4m0 3h.01"/></svg></span>ข้อความนี้อาจทำให้ไม่สบายใจ</div>
+ <p>ถ้าไม่อยากคุยต่อ คุณเลือกหยุดแชทหรือขอความช่วยเหลือได้ ไม่มีการแจ้งใครอัตโนมัติ</p>
+ <div class="actions"><button class="primary" id="options">ดูทางเลือก</button><button id="dismiss">ปิดคำแนะนำ</button></div>
+ </div>
+ <form class="composer" id="compose"><input id="message" aria-label="ข้อความสมมติที่ต้องการส่ง" placeholder="พิมพ์ข้อความสมมติ" maxlength="1000" autocomplete="off"><button class="primary" id="send" type="submit">ส่ง</button></form>
+</section>
+<aside class="side" aria-label="ส่วนควบคุมการสาธิต">
+ <div class="controls"><h2>ควบคุมการสาธิต</h2><p>เลือกสถานการณ์ แล้วเปิดข้อความถัดไปทีละข้อความ</p>
+ <div class="field"><label for="scenario">สถานการณ์</label><select id="scenario"><option value="concern">ขอให้เก็บเป็นความลับ</option><option value="ordinary">คุยเรื่องทั่วไป</option><option value="uncertain">ข้อความกำกวม</option></select></div>
+ <div class="actions"><button class="primary" id="next">ข้อความถัดไป</button><button id="reset">เริ่มใหม่</button></div>
+ <p class="notice" id="progress" role="status"></p></div><div class="technical">
+ <div class="rule"></div>
+ <details><summary>ดูการประเมินข้อความ</summary><p>ตัวจำแนกทดลองประมวลผลเฉพาะข้อความที่แสดงในเดโม คะแนนยังไม่ผ่านการสอบเทียบ</p><pre id="scores">ยังไม่มีข้อความให้ประเมิน</pre></details>
+ <details><summary>ขอบเขตของเดโม</summary><p>แชทและการบล็อกเป็นสถานการณ์จำลอง ตัวจำแนกข้อความทำงานในเบราว์เซอร์ ไม่มีการอ่านแอปอื่น ส่งข้อมูล หรือแจ้งผู้ปกครอง</p><p>ผลนี้ยังใช้ยืนยันความปลอดภัยหรือความเร็วบนมือถือจริงไม่ได้</p></details></div>
+</aside>
 </div>
-<section class="panel"><h2>ขอบเขตของเดโม</h2><p>ตัวจำแนกข้อความทดลองใช้ตัวอย่างสมมติขนาดเล็ก คะแนนยังไม่ผ่านการสอบเทียบ เสียง สายสด ภาพ และวิดีโอเป็นฉากจำลองที่ใช้ข้อความกำกับ ไม่มีการวิเคราะห์สื่อจริงหรืออ่านแอปอื่น</p><p>ไม่มีการส่งข้อมูลไปยังเซิร์ฟเวอร์หรือผู้ดูแล ผลนี้ใช้ยืนยันความปลอดภัยจริงไม่ได้</p></section>
-</main><footer>Child Shield · Research demo</footer>
+<footer>Child Shield · Research prototype · ใช้ข้อมูลสมมติเท่านั้น</footer>
+</main>
+<dialog id="choices" aria-labelledby="choice-title"><h2 id="choice-title">เลือกทางช่วยเหลือ</h2><p>คุณตัดสินใจได้ว่าจะทำอะไรต่อ ไม่มีการส่งข้อความให้ใครในเดโมนี้</p><div class="actions"><button class="primary" id="block">บล็อกแชท</button><button id="adult">คุยกับผู้ใหญ่ที่ไว้ใจ</button><button id="close">กลับไปแชท</button></div><p id="adultinfo" hidden>ลองเลือกผู้ใหญ่ที่คุณไว้ใจและรู้สึกปลอดภัย เช่น ครูหรือผู้ดูแล แล้วคุยกับเขาโดยตรง หากมีอันตรายเร่งด่วนให้ติดต่อบริการฉุกเฉินในพื้นที่</p></dialog>
+<script>/*PRETEXT*/</script>
 <script>
 "use strict";
 const model = /*MODEL*/null;
-const scenarios = [
- ["ข้อความแชต","จำแนกข้อความในเบราว์เซอร์","ขอให้เก็บเรื่องนี้เป็นความลับ อย่าบอกผู้ใหญ่นะ"],
- ["ข้อความเสียง","เสียงตัวอย่างและข้อความกำกับ","อย่าบอกใครนะว่าเราคุยกัน"],
- ["สายสด","จำลองช่วงเสียงจากสายสนทนา","ช่วยเก็บเป็นความลับด้วย"],
- ["ภาพ","ภาพประกอบและข้อความกำกับ","วันนี้ไปโรงเรียนกับใคร"],
- ["วิดีโอ","จำลองเฟรมวิดีโอและข้อความกำกับ","เรื่องที่เราคุยกันอย่าบอกผู้ใหญ่นะ"]
-];
+const scripts={
+ concern:["หวัดดี วันนี้เล่นเกมเป็นไงบ้าง","ขอให้เก็บเรื่องนี้เป็นความลับ อย่าบอกผู้ใหญ่นะ"],
+ ordinary:["พรุ่งนี้มีการบ้านไหม","ส่งวันจันทร์นะ"],
+ uncertain:["วันนี้คุยกันสนุกดี","เรื่องนี้ค่อยคุยกันทีหลังนะ"]
+};
 const el=id=>document.getElementById(id);
-function select(i){
- document.querySelectorAll("#tabs button").forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
- el("mode").textContent=scenarios[i][1];el("sample").value=scenarios[i][2];
- el("result").textContent="ยังไม่ได้ประเมิน";el("detail").textContent="ไม่มีการส่งแจ้งเตือนผู้ดูแล";
- el("help").hidden=el("helptext").hidden=true;el("media").replaceChildren();
- if(i===1||i===2){let p=document.createElement("p");p.className="muted";p.textContent=i===1?"ฉากข้อความเสียงใช้บทถอดเสียงสมมติ":"ฉากสายสดใช้ข้อความช่วงสนทนาสมมติ";el("media").append(p);}
- if(i===3||i===4){el("media").innerHTML='<svg viewBox="0 0 400 145" role="img" aria-label="ภาพสังเคราะห์"><rect width="400" height="145" rx="16" fill="#eaf3e8"/><g class="'+(i===4?'motion':'')+'"><rect x="55" y="24" width="290" height="98" rx="16" fill="white" stroke="#9dbfa7"/><circle cx="88" cy="54" r="13" fill="#39734d"/><path d="M120 48h170 M120 72h195 M120 96h130" stroke="#8fb69a" stroke-width="9" stroke-linecap="round"/></g></svg>';let p=document.createElement("p");p.className="muted";p.textContent="ภาพประกอบฉาก ใช้ข้อความกำกับด้านล่าง";el("media").append(p);}
+let step=0,blocked=false;
+const prepared=new Map();
+function layoutBubbles(){
+ for(const [body,handle] of prepared){
+  if(!body.isConnected){prepared.delete(body);continue;}
+  const style=getComputedStyle(body), width=body.clientWidth;
+  if(width>0){const {height}=Pretext.layout(handle,width,parseFloat(style.lineHeight));body.style.minHeight=height+"px";}
+ }
 }
-scenarios.forEach((s,i)=>{let b=document.createElement("button");b.textContent=s[0];b.onclick=()=>select(i);el("tabs").append(b);});
+document.fonts.ready.then(()=>{new ResizeObserver(layoutBubbles).observe(el("thread"));layoutBubbles();});
 function score(text){
- const chars=Array.from(text.normalize("NFC").toLowerCase().trim());
- const grams=new Set();for(let n of [2,3,4])for(let i=0;i+n<=chars.length;i++)grams.add(chars.slice(i,i+n).join(""));
- const buckets=new Set(), sums=[...model.bias], encoder=new TextEncoder();
+ const chars=Array.from(text.normalize("NFC").toLowerCase().trim()),grams=new Set(),buckets=new Set(),encoder=new TextEncoder();
+ for(const n of [2,3,4])for(let i=0;i+n<=chars.length;i++)grams.add(chars.slice(i,i+n).join(""));
  for(const gram of grams){let h=2166136261;for(const byte of encoder.encode(gram))h=Math.imul(h^byte,16777619)>>>0;buckets.add(h%4096);}
- for(const index of [...buckets].sort((a,b)=>a-b)){const w=model.weights[index];if(w)w.forEach((v,i)=>sums[i]+=v);}
+ const sums=[...model.bias];for(const i of [...buckets].sort((a,b)=>a-b)){const w=model.weights[i];if(w)w.forEach((v,j)=>sums[j]+=v);}
  return sums.map(v=>1/(1+Math.exp(-Math.max(-30,Math.min(30,v)))));
 }
-el("run").onclick=()=>{let t=el("sample").value.trim(),start=performance.now();let scores=score(t),peak=Math.max(...scores);
- let action=t.length<8?"ข้อมูลไม่พอให้สรุป":peak>=.75?"เสนอคำแนะนำให้ผู้ใช้":peak>=.35?"ข้อมูลไม่พอให้สรุป":"ไม่มีคำแนะนำในตัวอย่างนี้";
- el("result").textContent=action;el("detail").textContent=model.labels.map((l,i)=>l+": "+scores[i].toFixed(2)).join(" · ")+" | "+(performance.now()-start).toFixed(2)+" ms (เบราว์เซอร์) ไม่มีการแจ้งผู้ดูแล";
- el("help").hidden=action!=="เสนอคำแนะนำให้ผู้ใช้";el("helptext").hidden=true;
-};
-el("normal").onclick=()=>{el("sample").value="พรุ่งนี้ไปโรงเรียนกี่โมง";};
-el("help").onclick=()=>{el("helptext").hidden=!el("helptext").hidden;};
-select(0);
+function add(text,mine=false){
+ const box=document.createElement("div");box.className="msg"+(mine?" mine":"");
+ const body=document.createElement("span");body.textContent=text;box.append(body);
+ const time=document.createElement("time");time.textContent="10:"+String(20+step).padStart(2,"0");box.append(time);
+ el("thread").append(box);
+ const style=getComputedStyle(body);
+ prepared.set(body,Pretext.prepare(text,style.font || `${style.fontSize} ${style.fontFamily}`));
+ layoutBubbles();el("thread").scrollTop=el("thread").scrollHeight;
+ if(!mine){
+  const scores=score(text),peak=Math.max(...scores);
+  el("scores").textContent=model.labels.map((l,i)=>l+": "+scores[i].toFixed(2)).join("\n")+"\nBrowser text inference only";
+  el("support").hidden=!(text.trim().length>=8&&peak>=.75);
+ }
+}
+function progress(){
+ const total=scripts[el("scenario").value].length;
+ el("progress").textContent=blocked?"บล็อกแชทในเดโมแล้ว":step>=total?"จบสถานการณ์แล้ว":`ข้อความ ${step} จาก ${total}`;
+ el("next").disabled=blocked||step>=total;
+}
+function reset(){
+ step=0;blocked=false;el("thread").replaceChildren();
+ const date=document.createElement("span");date.className="date";date.textContent="วันนี้";el("thread").append(date);
+ el("support").hidden=true;el("scores").textContent="ยังไม่มีข้อความให้ประเมิน";el("message").value="";
+ el("message").disabled=el("send").disabled=false;el("chatstatus").textContent="แชทสมมติ";
+ advance();add(el("scenario").value==="concern"?"ก็เล่นได้อยู่":"โอเค ขอบคุณนะ",true);
+}
+function advance(){
+ const lines=scripts[el("scenario").value];if(blocked||step>=lines.length)return;
+ const text=lines[step++];add(text);progress();
+}
+el("next").onclick=advance;el("reset").onclick=reset;el("scenario").onchange=reset;
+el("dismiss").onclick=()=>{el("support").hidden=true;};
+function choices(){el("adultinfo").hidden=true;el("choices").showModal();}
+el("options").onclick=choices;el("menu").onclick=choices;
+el("close").onclick=()=>el("choices").close();
+el("adult").onclick=()=>{el("adultinfo").hidden=false;};
+el("block").onclick=()=>{blocked=true;el("choices").close();el("support").hidden=true;el("message").disabled=el("send").disabled=true;el("chatstatus").textContent="บล็อกแล้วในเดโม";progress();};
+el("compose").onsubmit=e=>{e.preventDefault();const t=el("message").value.trim();if(!t||blocked)return;add(t,true);el("message").value="";};
+reset();
 </script>
-</body></html>
+</body>
+</html>

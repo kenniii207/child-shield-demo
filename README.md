@@ -1,24 +1,19 @@
 # Child Shield Interactive Demo
 
-A standalone, browser-based research demonstration of a local text decision flow. Open `index.html` in a modern browser or visit the GitHub Pages site if enabled.
+A fictional Thai chat walkthrough. Open `index.html` in a modern browser or visit the GitHub Pages site.
 
 ## Try it
 
-Choose a scene, edit its fictional Thai transcript, and select **ประเมินตัวอย่าง**. Try **ข้อความทั่วไป** to compare an ordinary message. The page computes a result in your browser. No server, account, network connection, or installation is required.
+Choose a scenario, advance the conversation, and explore the private support prompt. You can dismiss it, view help options, or simulate blocking the conversation. Reset to try another scenario. The presenter controls sit beside the chat on desktop and above it on mobile.
 
 ## Scope
 
-- The embedded character n-gram classifier is trained on a very small set of fictional examples. Scores are uncalibrated and cannot establish safety or detect grooming reliably.
-- Voice, call, image and video scenes are illustrations using supplied text. The demo does not analyze media, access other apps, or monitor a device.
-- The displayed time measures browser computation only. It does not establish phone latency or end-to-end performance.
-- No alerts are sent. Please use fictional text only.
-
-The HTML contains the interface, model parameters and inference code. Edit it directly to explore the implementation. This repository contains only the public demonstration.
-
-## License
-
-The demo code is available under the MIT License. See `LICENSE`.
+The embedded character n-gram classifier evaluates incoming fictional text in the browser. Its tiny training set and uncalibrated scores cannot establish safety or detect grooming reliably. The expandable assessment shows experimental scores. Chat delivery and blocking are simulated. No other apps are read and no alerts are sent. Please use fictional text only.
 
 ## Rebuild
 
-The editable HTML template and fictional training examples are in `src/`. With Python 3 installed, run `python3 src/build.py` from the repository root to regenerate `index.html`. No dependencies or downloads are required.
+Run `python3 src/build.py` with Python 3 to regenerate `index.html`. The editable template, fictional examples and bundled Pretext source are in `src/`. No dependencies or downloads are required.
+
+## License
+
+The demo and bundled Pretext are MIT licensed. See `LICENSE` and `src/PRETEXT-LICENSE`.
