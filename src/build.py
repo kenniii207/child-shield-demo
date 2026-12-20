@@ -56,13 +56,5 @@ def train():
 if __name__ == "__main__":
     model = json.dumps(train(), separators=(",", ":"))
     template = (ROOT / "src/template.html").read_text()
-    vendor = (ROOT / "src/pretext.js").read_text()
-    exports = re.search(r"export\{([^}]+)\};?\s*$", vendor)
-    if not exports:
-        raise ValueError("Unexpected Pretext bundle")
-    names = dict((alias, name) for name, alias in
-                 (part.strip().split(" as ") for part in exports.group(1).split(",")))
-    vendor = vendor[:exports.start()] + "window.Pretext={prepare:" + names["prepare"] + ",layout:" + names["layout"] + "};"
-    license_text = (ROOT / "src/PRETEXT-LICENSE").read_text().replace("*/", "* /")
-    result = template.replace("/*MODEL*/null", model).replace("/*PRETEXT*/", "/*\n" + license_text + "\n*/\n" + vendor)
+    result = template.replace("/*MODEL*/null", model)
     (ROOT / "index.html").write_text(result)

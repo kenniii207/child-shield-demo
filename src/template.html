@@ -3,91 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Child Shield | Chat walkthrough</title>
+<title>Child Shield | แชทตัวอย่าง</title>
 <style>
-/* Hallmark · Child Shield · chat walkthrough · green, paper, ink · responsive app */
 :root{
- --ink:#182d25;--muted:#4d6056;--forest:#174c37;--green:#226746;--light:#e5f1e7;
- --paper:#f4f6f2;--white:#fff;--line:#cedbd0;--chat:#eaf1e8;--bubble:#fff;
- --mine:#d4ead9;--warn:#694410;--warnbg:#fff4dc;--focus:#a06414;
+ --ink:#1b3027;--muted:#52635a;--forest:#19543c;--green:#236b4b;--pale:#e5f1e7;
+ --page:#f5f7f3;--white:#fff;--line:#ccd9ce;--chat:#e8f0e8;--mine:#d2e8d7;
+ --amber:#315d46;--cream:#edf5ee;--focus:#935b08;
  --font:system-ui,-apple-system,"Noto Sans Thai",sans-serif;
  color-scheme:light;
 }
-*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{font-family:var(--font);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55}
-button,input,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:8px 14px;font-weight:600}
-button:hover{border-color:var(--green)}button:active{background:var(--light)}button:disabled{opacity:.55;cursor:not-allowed}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{font-family:var(--font);background:var(--page);color:var(--ink);font-size:16px;line-height:1.55}
+button,input,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:8px 14px;font-weight:600}
+button:hover{border-color:var(--green)}button:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .primary{background:var(--forest);border-color:var(--forest);color:var(--white)}.primary:hover{background:var(--green);color:var(--white)}
-header{border-bottom:1px solid var(--line);background:var(--white)}
-.bar{max-width:1100px;margin:auto;min-height:62px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;letter-spacing:-.04em;color:var(--forest)}
-.brand svg{width:29px;height:32px;flex:none}.tag,.small{font-size:14px;color:var(--muted)}
-main{max-width:1100px;margin:auto;padding:30px 24px 40px}
-h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);line-height:1.3;letter-spacing:-.035em}h2{font-size:20px;line-height:1.4}
-.intro{margin-bottom:22px}.intro p{margin-top:5px;color:var(--muted)}
-.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:24px;align-items:start}
-.messenger{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--white)}
-.chathead{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--white);border-bottom:1px solid var(--line)}
-.avatar{width:42px;height:42px;border-radius:50%;background:var(--light);color:var(--forest);display:grid;place-items:center;font-weight:750;flex:none}
-.chatname{font-weight:700}.chathead .small{line-height:1.3}
-.headbutton{margin-left:auto;border:0;padding:8px;display:grid;place-items:center;min-width:44px}.headbutton svg,.brand svg,.support-icon svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.headbutton svg{width:22px;height:22px}
-.thread{background:var(--chat);padding:18px;min-height:300px;max-height:440px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.date{align-self:center;font-size:13px;color:var(--muted);padding:3px 10px;background:var(--white);border-radius:20px;margin-bottom:3px}
-.msg{max-width:86%;align-self:flex-start;background:var(--bubble);padding:9px 13px;border-radius:14px 14px 14px 3px;overflow-wrap:anywhere;line-height:1.6}
-.msg.mine{align-self:flex-end;background:var(--mine);border-radius:14px 14px 3px 14px}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.bar{max-width:960px;margin:auto;min-height:60px;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--forest);font-size:21px;font-weight:750;letter-spacing:-.035em}
+.brand svg{width:30px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+main{max-width:960px;margin:auto;padding:32px 24px 40px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3.5vw,36px);line-height:1.35;letter-spacing:-.035em;font-weight:730}h2{font-size:19px;line-height:1.45}
+.intro{margin-bottom:22px}.intro p{color:var(--muted);margin-top:4px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(220px,.78fr);gap:36px;align-items:start}
+.messenger{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white)}
+.chathead{display:flex;align-items:center;gap:11px;padding:12px 18px;background:var(--white);border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--pale);color:var(--forest);display:grid;place-items:center;font-weight:750;flex:none}
+.chatname{font-weight:700;line-height:1.4}.small{font-size:14px;color:var(--muted)}
+.thread{background:var(--chat);padding:18px;min-height:230px;max-height:410px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-gutter:stable}
+.date{align-self:center;font-size:13px;color:var(--muted);padding:2px 12px;background:var(--white);border-radius:20px}
+.msg{max-width:82%;align-self:flex-start;background:var(--white);padding:9px 13px;border-radius:14px 14px 14px 4px;overflow-wrap:anywhere;line-height:1.6}
+.msg.mine{align-self:flex-end;background:var(--mine);border-radius:14px 14px 4px 14px}
 .msg span{display:block}.msg time{display:block;text-align:right;font-size:12px;color:var(--muted);line-height:1.3;margin-top:3px}
-.walk{padding:12px 16px;background:var(--white);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.walk button{flex:none}.walk .small{max-width:22ch}.support{background:var(--warnbg);border-top:1px solid var(--line);padding:15px 18px;color:var(--ink)}
-.support-title{display:flex;align-items:center;gap:9px;font-weight:750;color:var(--warn)}
-.support-icon svg{width:22px;height:22px;display:block}.support p{font-size:15px;margin:5px 0 10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:15px}
-.composer{padding:12px 14px;display:flex;gap:8px;border-top:1px solid var(--line);background:var(--white)}
-.composer input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--ink);background:var(--white)}
-.side{padding:12px 0}.side h2{margin-bottom:5px}.side>p{color:var(--muted);font-size:15px}
-.field{margin-top:18px}.field label{display:block;font-weight:650;margin-bottom:5px}
-select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:8px 10px}
-.side .actions{margin-top:12px}.side .actions .primary{flex:1}
-.controls{display:block}.rule{border-top:1px solid var(--line);margin:22px 0 14px}
+.support{background:var(--cream);border-top:1px solid #e6d4ad;padding:14px 18px}
+.support-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--amber)}
+.support-icon svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.support p{font-size:15px;margin:5px 0 10px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.walk{padding:12px 16px;background:var(--white);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.walk button{flex:none}.walk .small{line-height:1.4}
+.side{padding:3px 0}.side>p,.controls>p{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.scenarios{display:grid;gap:0;border-top:1px solid var(--line)}
+.scenario{display:flex;text-align:left;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:11px 8px;font-size:15px;font-weight:600}
+.scenario[aria-pressed=true]{background:var(--pale);color:var(--forest);box-shadow:inset 3px 0 var(--green)}
+.scenario svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.reset{margin-top:12px}.technical{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 details{font-size:15px;color:var(--muted)}summary{cursor:pointer;font-weight:650;color:var(--forest);min-height:44px;display:list-item;align-content:center}
-details p{margin:6px 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--ink);background:var(--light);padding:10px;border-radius:8px}
-.notice{margin-top:12px;font-size:14px;color:var(--muted);min-height:22px}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);max-width:min(440px,calc(100% - 32px));padding:20px}
-dialog::backdrop{background:color-mix(in srgb,var(--ink) 42%,transparent)}dialog p{margin:8px 0 15px}dialog .actions{justify-content:flex-end}
-footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px}
+details p{margin:5px 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--ink);background:var(--pale);padding:10px;border-radius:8px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);width:min(420px,calc(100% - 32px));padding:20px}
+dialog::backdrop{background:rgb(27 48 39 / .42)}dialog p{margin:8px 0 15px}dialog .actions{display:grid}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:14px}
+.chathead{padding:14px 18px}.avatar{width:44px;height:44px;overflow:hidden;background:#c9e3d2}
+.avatar svg{width:44px;height:44px;display:block}
+.thread{background-color:var(--chat);background-image:radial-gradient(#cbdccf 0.7px,transparent 0.7px);background-size:18px 18px}
+.msg{box-shadow:0 1px 1px rgb(27 48 39 / .10);padding:9px 12px}
+.msg time{font-size:11px;margin-top:2px}
+.walk{padding:12px 16px;min-height:68px}
+.walk button{min-width:150px}
+.side{padding-top:8px}.scenarios{border:0;gap:5px}
+.scenario{border:1px solid transparent;border-radius:8px;padding:9px 10px;min-height:46px}
+.scenario[aria-pressed=true]{border-color:var(--line);box-shadow:none}
+.technical{margin-top:18px}.reset{border-color:transparent;background:transparent;color:var(--forest);padding-left:8px}
+.support{margin:0;padding:14px 18px;border-top:1px solid var(--line);background:#edf5ee}
+.support .actions button{min-height:44px}.support-title{color:var(--forest)}
+.support-icon svg{stroke:var(--forest)}
+@media(max-width:760px){.chathead{padding:11px 12px}.walk button{min-width:0}.thread{min-height:190px;max-height:340px}.msg{padding:7px 10px}.support{padding:12px}}
 [hidden]{display:none!important}
-@media(max-width:760px){.bar{padding:8px 16px}.tag{font-size:12px}main{padding:18px 12px 28px}.workspace{display:flex;flex-direction:column;gap:10px}.workspace>*{width:100%}.side{display:contents}.controls{order:2;width:100%;padding:0 4px 8px}.messenger{order:1;width:100%}.technical{order:3;width:100%;padding:0 4px}.controls .field{margin-top:8px}.controls .actions{margin-top:8px}.controls .notice{margin-top:4px}.intro{margin-bottom:14px}.thread{min-height:245px;max-height:360px;padding:12px}.side{padding:8px 4px}.chathead,.support{padding:12px}.composer{padding:10px}.actions button{flex:1}.msg{max-width:90%}}
+@media(max-width:760px){
+ .bar{padding:8px 16px;min-height:54px}.brand{font-size:19px}.tag{font-size:12px}
+ main{padding:17px 12px 28px}.intro{margin-bottom:14px}.intro p{font-size:15px}
+ .workspace{display:flex;flex-direction:column;gap:16px}.workspace>*{width:100%}
+ .chathead,.support{padding:11px 12px}.thread{min-height:235px;max-height:340px;padding:12px;gap:9px}
+ .msg{max-width:90%;padding:7px 10px}.walk{padding:10px 12px}.walk button{padding:8px 11px}
+ .side{padding:0 4px}.support .actions button{flex:1}.scenario{min-height:46px}
+}
+@media(max-width:360px){.walk{align-items:stretch;flex-direction:column}.walk button{width:100%}.tag{padding-left:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2 25 6v9c0 7-5 12-11 15C8 27 3 22 3 15V6z"/><path d="m9 15 3 3 7-8"/></svg>Child Shield</div><span class="tag">Interactive demo</span></div></header>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+ <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="ico-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+ <symbol id="ico-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 2-2.5 2-2.5 4m0 3h.01"/></symbol>
+</svg>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2 25 6v9c0 7-5 12-11 15C8 27 3 22 3 15V6z"/><path d="m9 15 3 3 7-8"/></svg>Child Shield</div><span class="tag">ตัวอย่างแบบโต้ตอบ</span></div></header>
 <main>
-<div class="intro"><h1>ลองใช้ Child Shield</h1><p>กดเปิดข้อความถัดไป แล้วลองเลือกทางช่วยเหลือเมื่อมีคำแนะนำ</p></div>
+<div class="intro"><h1>ลองคุยในแชท</h1><p>เปิดข้อความทีละข้อความ แล้วลองเลือกทางช่วยเหลือได้ตามต้องการ</p></div>
 <div class="workspace">
 <section class="messenger" aria-label="แชทสมมติ">
- <div class="chathead"><div class="avatar" aria-hidden="true">น</div><div><div class="chatname">นัท</div><div class="small" id="chatstatus">แชทสมมติ</div></div></div>
-
+ <div class="chathead"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#c9e3d2"/><path d="M7 44c1-10 7-15 15-15s14 5 15 15" fill="#397558"/><path d="M13 19c0-8 4-12 10-12 7 0 11 5 10 13l-3 5H16z" fill="#29483c"/><path d="M16 18c3 0 7-2 10-5 1 3 3 4 5 5v4c0 6-3 10-8 10s-7-5-7-10z" fill="#e5b694"/></svg></div><div><div class="chatname">นัท</div><div class="small" id="chatstatus">แชทสมมติ</div></div></div>
  <div class="thread" id="thread" role="log" aria-label="ข้อความสนทนา" aria-live="polite"><span class="date">วันนี้</span></div>
  <div class="support" id="support" hidden>
- <div class="support-title"><span class="support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z"/><path d="M12 9v4m0 3h.01"/></svg></span>ข้อความนี้อาจทำให้ไม่สบายใจ</div>
- <p>ถ้าไม่อยากคุยต่อ คุณเลือกหยุดแชทหรือขอความช่วยเหลือได้ ไม่มีการแจ้งใครอัตโนมัติ</p>
- <div class="actions"><button class="primary" id="options">เลือกทางช่วยเหลือ</button><button id="dismiss">ข้ามคำแนะนำ</button></div>
+  <div class="support-title"><span class="support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 6v7c0 5-4 9-9 11-5-2-9-6-9-11V6z"/><path d="m8 12 3 3 5-6"/></svg></span>คำแนะนำส่วนตัว</div>
+  <p>ข้อความนี้อาจทำให้ไม่สบายใจ คุณเลือกขอความช่วยเหลือได้ ไม่มีการแจ้งใครอัตโนมัติ</p>
+  <div class="actions"><button class="primary" id="options">ดูทางช่วยเหลือ</button><button id="dismiss">ซ่อนคำแนะนำ</button></div>
  </div>
  <div class="walk"><p class="small" id="progress" role="status"></p><button class="primary" id="next">เปิดข้อความถัดไป</button></div>
 </section>
 <aside class="side" aria-label="ส่วนควบคุมการสาธิต">
- <div class="controls"><h2>เปลี่ยนสถานการณ์</h2><p>เลือกตัวอย่างอื่น หรือเริ่มดูบทสนทนาเดิมอีกครั้ง</p>
- <div class="field"><label for="scenario">สถานการณ์</label><select id="scenario"><option value="concern">ขอให้เก็บเป็นความลับ</option><option value="ordinary">คุยเรื่องทั่วไป</option><option value="uncertain">ข้อความกำกวม</option></select></div>
- <div class="actions"><button id="reset">เริ่มใหม่</button></div></div><div class="technical">
- <div class="rule"></div>
- <details><summary>ดูการประเมินข้อความ</summary><p>ตัวจำแนกทดลองประมวลผลเฉพาะข้อความที่แสดงในเดโม คะแนนยังไม่ผ่านการสอบเทียบ</p><pre id="scores">ยังไม่มีข้อความให้ประเมิน</pre></details>
- <details><summary>ขอบเขตของเดโม</summary><p>แชทและการบล็อกเป็นสถานการณ์จำลอง ตัวจำแนกข้อความทำงานในเบราว์เซอร์ ไม่มีการอ่านแอปอื่น ส่งข้อมูล หรือแจ้งผู้ปกครอง</p><p>ผลนี้ยังใช้ยืนยันความปลอดภัยหรือความเร็วบนมือถือจริงไม่ได้</p></details></div>
+ <div class="controls"><h2>เลือกสถานการณ์</h2><p>ลองเปลี่ยนบทสนทนาเพื่อดูผลที่ต่างกัน</p>
+ <select id="scenario" hidden aria-label="สถานการณ์"><option value="concern">ขอให้เก็บเป็นความลับ</option><option value="ordinary">คุยเรื่องทั่วไป</option><option value="uncertain">ข้อความกำกวม</option></select>
+ <div class="scenarios">
+ <button class="scenario" data-scenario="concern" aria-pressed="true"><svg aria-hidden="true"><use href="#ico-chat"/></svg>ขอให้เก็บเป็นความลับ</button>
+ <button class="scenario" data-scenario="ordinary" aria-pressed="false"><svg aria-hidden="true"><use href="#ico-check"/></svg>คุยเรื่องทั่วไป</button>
+ <button class="scenario" data-scenario="uncertain" aria-pressed="false"><svg aria-hidden="true"><use href="#ico-unknown"/></svg>ข้อความกำกวม</button>
+ </div><button class="reset" id="reset">เริ่มใหม่</button></div>
+ <div class="technical"><details><summary>ดูการประเมินข้อความ</summary><p>ตัวจำแนกทดลองประมวลผลเฉพาะข้อความในเดโม คะแนนยังไม่ผ่านการสอบเทียบ</p><pre id="scores">ยังไม่มีข้อความให้ประเมิน</pre></details>
+ <details><summary>ขอบเขตของเดโม</summary><p>แชทและการบล็อกเป็นสถานการณ์จำลอง ไม่มีการอ่านแอปอื่น ส่งข้อมูล หรือแจ้งผู้ปกครอง</p><p>ผลนี้ยังใช้ยืนยันความปลอดภัยหรือความเร็วบนมือถือจริงไม่ได้</p></details></div>
 </aside>
 </div>
-<footer>Child Shield · Research prototype · ใช้ข้อมูลสมมติเท่านั้น</footer>
+<footer>Child Shield · ใช้ข้อมูลสมมติเท่านั้น</footer>
 </main>
-<dialog id="choices" aria-labelledby="choice-title"><h2 id="choice-title">เลือกทางช่วยเหลือ</h2><p>เลือกสิ่งที่อยากทำต่อได้ ไม่มีการแจ้งผู้ปกครองหรือส่งข้อความในเดโมนี้</p><div class="actions"><button class="primary" id="block">บล็อกแชท</button><button id="adult">คุยกับผู้ใหญ่ที่ไว้ใจ</button><button id="close">กลับไปแชท</button></div><p id="adultinfo" hidden>ลองเลือกผู้ใหญ่ที่คุณไว้ใจและรู้สึกปลอดภัย เช่น ครูหรือผู้ดูแล แล้วคุยกับเขาโดยตรง หากมีอันตรายเร่งด่วนให้ติดต่อบริการฉุกเฉินในพื้นที่</p></dialog>
-<script>/*PRETEXT*/</script>
+<dialog id="choices" aria-labelledby="choice-title"><h2 id="choice-title">เลือกทางช่วยเหลือ</h2><p>เลือกสิ่งที่อยากทำต่อได้ เดโมนี้จะไม่ส่งข้อความหรือแจ้งผู้ปกครอง</p><div class="actions"><button id="adult">คุยกับผู้ใหญ่ที่ไว้ใจ</button><button id="block">บล็อกแชทในเดโม</button><button id="close">กลับไปแชท</button></div><p id="adultinfo" tabindex="-1" hidden>ลองเลือกผู้ใหญ่ที่คุณรู้สึกปลอดภัย เช่น ครูหรือผู้ดูแล แล้วคุยกับเขาโดยตรง หากมีอันตรายเร่งด่วนให้ติดต่อบริการฉุกเฉินในพื้นที่</p></dialog>
 <script>
 "use strict";
 const model = /*MODEL*/null;
@@ -98,15 +125,7 @@ const scripts={
 };
 const el=id=>document.getElementById(id);
 let step=0,blocked=false;
-const prepared=new Map();
-function layoutBubbles(){
- for(const [body,handle] of prepared){
-  if(!body.isConnected){prepared.delete(body);continue;}
-  const style=getComputedStyle(body), width=body.clientWidth;
-  if(width>0){const {height}=Pretext.layout(handle,width,parseFloat(style.lineHeight));body.style.minHeight=height+"px";}
- }
-}
-document.fonts.ready.then(()=>{new ResizeObserver(layoutBubbles).observe(el("thread"));layoutBubbles();});
+
 function score(text){
  const chars=Array.from(text.normalize("NFC").toLowerCase().trim()),grams=new Set(),buckets=new Set(),encoder=new TextEncoder();
  for(const n of [2,3,4])for(let i=0;i+n<=chars.length;i++)grams.add(chars.slice(i,i+n).join(""));
@@ -119,42 +138,42 @@ function add(text,mine=false){
  const body=document.createElement("span");body.textContent=text;box.append(body);
  const time=document.createElement("time");time.textContent="10:"+String(20+step).padStart(2,"0");box.append(time);
  el("thread").append(box);
- const style=getComputedStyle(body);
- prepared.set(body,Pretext.prepare(text,style.font || `${style.fontSize} ${style.fontFamily}`));
- layoutBubbles();el("thread").scrollTop=el("thread").scrollHeight;
+ el("thread").scrollTop=el("thread").scrollHeight;
  if(!mine){
   const scores=score(text),peak=Math.max(...scores);
-  el("scores").textContent=model.labels.map((l,i)=>l+": "+scores[i].toFixed(2)).join("\n")+"\nBrowser text inference only";
+  el("scores").textContent=model.labels.map((l,i)=>l+": "+scores[i].toFixed(2)).join("\n")+"\nLocal text inference only";
   el("support").hidden=!(text.trim().length>=8&&peak>=.75);
  }
 }
 function progress(){
  const total=scripts[el("scenario").value].length;
- el("progress").textContent=blocked?"บล็อกแชทในเดโมแล้ว":step>=total?"จบสถานการณ์แล้ว":`ข้อความ ${step} จาก ${total}`;
- el("next").hidden=blocked||step>=total;
- el("next").textContent="เปิดข้อความถัดไป";
- if(blocked||step>=total)el("progress").textContent+=" · เริ่มใหม่หรือเลือกสถานการณ์อื่นด้านล่างหรือด้านข้าง";
+ const finished=blocked||step>=total;
+ el("progress").textContent=blocked?"บล็อกแชทในเดโมแล้ว":finished?"จบสถานการณ์แล้ว":`ข้อความ ${step} จาก ${total}`;
+ el("next").textContent=finished?"เริ่มใหม่":"เปิดข้อความถัดไป";
+ el("next").dataset.finished=String(finished);
+ el("next").hidden=!el("support").hidden;
+ if(!el("support").hidden){el("progress").textContent="มีคำแนะนำด้านบน";}
 }
 function reset(){
  step=0;blocked=false;el("thread").replaceChildren();
  const date=document.createElement("span");date.className="date";date.textContent="วันนี้";el("thread").append(date);
  el("support").hidden=true;el("scores").textContent="ยังไม่มีข้อความให้ประเมิน";
  el("chatstatus").textContent="แชทสมมติ";
- advance();add(el("scenario").value==="concern"?"ก็เล่นได้อยู่":"โอเค ขอบคุณนะ",true);
+ document.querySelectorAll("[data-scenario]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scenario===el("scenario").value)));
+ advance();add(el("scenario").value==="concern"?"ก็เล่นได้อยู่":"โอเค ขอบคุณนะ",true);progress();
 }
 function advance(){
  const lines=scripts[el("scenario").value];if(blocked||step>=lines.length)return;
  const text=lines[step++];add(text);progress();
- if(!el("support").hidden){el("support").scrollIntoView({block:"nearest"});}
 }
-el("next").onclick=advance;el("reset").onclick=reset;el("scenario").onchange=reset;
-el("dismiss").onclick=()=>{el("support").hidden=true;el("progress").textContent="ปิดคำแนะนำแล้ว คุณเริ่มใหม่ได้จากส่วนเปลี่ยนสถานการณ์";};
-function choices(){el("adultinfo").hidden=true;el("choices").showModal();}
-el("options").onclick=choices;
+el("next").onclick=()=>{if(el("next").dataset.finished==="true")reset();else advance();};
+el("reset").onclick=reset;el("scenario").onchange=reset;
+document.querySelectorAll("[data-scenario]").forEach(b=>b.onclick=()=>{el("scenario").value=b.dataset.scenario;reset();});
+el("dismiss").onclick=()=>{el("support").hidden=true;progress();el("progress").textContent="ซ่อนคำแนะนำแล้ว";el("next").focus();};
+el("options").onclick=()=>{el("adultinfo").hidden=true;el("choices").showModal();el("adult").focus();};
 el("close").onclick=()=>el("choices").close();
-el("adult").onclick=()=>{el("adultinfo").hidden=false;};
-el("block").onclick=()=>{blocked=true;el("choices").close();el("support").hidden=true;el("chatstatus").textContent="บล็อกแล้วในเดโม";progress();};
-
+el("adult").onclick=()=>{el("adultinfo").hidden=false;el("adultinfo").focus();};
+el("block").onclick=()=>{blocked=true;el("choices").close();el("support").hidden=true;el("chatstatus").textContent="บล็อกแล้วในเดโม";progress();el("next").focus();};
 reset();
 </script>
 </body>
