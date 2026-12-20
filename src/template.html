@@ -8,73 +8,72 @@
 :root{
  --ink:#1b3027;--muted:#52635a;--forest:#19543c;--green:#236b4b;--pale:#e5f1e7;
  --page:#f5f7f3;--white:#fff;--line:#ccd9ce;--chat:#e8f0e8;--mine:#d2e8d7;
- --amber:#315d46;--cream:#edf5ee;--focus:#935b08;
+ --cream:#edf5ee;--focus:#935b08;
  --font:system-ui,-apple-system,"Noto Sans Thai",sans-serif;
  color-scheme:light;
 }
 *{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{font-family:var(--font);background:var(--page);color:var(--ink);font-size:16px;line-height:1.55}
+::selection{background:var(--mine);color:var(--ink)}
 button,input,select{font:inherit}button,select{cursor:pointer}button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:8px 14px;font-weight:600}
 button:hover{border-color:var(--green)}button:disabled{opacity:.55;cursor:not-allowed}
+a,summary{text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .primary{background:var(--forest);border-color:var(--forest);color:var(--white)}.primary:hover{background:var(--green);color:var(--white)}
+.secondary{border-color:var(--green);color:var(--forest);background:var(--white)}.secondary:hover{background:var(--cream)}
+.quiet{border-color:transparent;background:transparent;color:var(--muted)}.quiet:hover{border-color:var(--line);color:var(--ink)}
 header{background:var(--white);border-bottom:1px solid var(--line)}
 .bar{max-width:960px;margin:auto;min-height:60px;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--forest);font-size:21px;font-weight:750;letter-spacing:-.035em}
 .brand svg{width:30px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tag{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
 main{max-width:960px;margin:auto;padding:32px 24px 40px}
-h1,h2,p{margin:0}h1{font-size:clamp(26px,3.5vw,36px);line-height:1.35;letter-spacing:-.035em;font-weight:730}h2{font-size:19px;line-height:1.45}
-.intro{margin-bottom:22px}.intro p{color:var(--muted);margin-top:4px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3.5vw,36px);line-height:1.35;font-weight:730;text-wrap:balance}h2{font-size:19px;line-height:1.45;text-wrap:balance}
+.intro{margin-bottom:22px}.intro p{color:var(--muted);margin-top:4px;text-wrap:pretty}
 .workspace{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(220px,.78fr);gap:36px;align-items:start}
 .messenger{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white)}
-.chathead{display:flex;align-items:center;gap:11px;padding:12px 18px;background:var(--white);border-bottom:1px solid var(--line)}
-.avatar{width:42px;height:42px;border-radius:50%;background:var(--pale);color:var(--forest);display:grid;place-items:center;font-weight:750;flex:none}
+.chathead{display:flex;align-items:center;gap:11px;padding:14px 18px;background:var(--white);border-bottom:1px solid var(--line)}
+.avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#c9e3d2;color:var(--forest);display:grid;place-items:center;font-weight:750;flex:none}
+.avatar svg{width:44px;height:44px;display:block}
 .chatname{font-weight:700;line-height:1.4}.small{font-size:14px;color:var(--muted)}
-.thread{background:var(--chat);padding:18px;min-height:230px;max-height:410px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-gutter:stable}
+.thread{background-color:var(--chat);background-image:radial-gradient(#cbdccf 0.7px,transparent 0.7px);background-size:18px 18px;padding:18px;min-height:230px;max-height:410px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-gutter:stable;scrollbar-color:var(--line) transparent}
 .date{align-self:center;font-size:13px;color:var(--muted);padding:2px 12px;background:var(--white);border-radius:20px}
-.msg{max-width:82%;align-self:flex-start;background:var(--white);padding:9px 13px;border-radius:14px 14px 14px 4px;overflow-wrap:anywhere;line-height:1.6}
+.msg{max-width:82%;align-self:flex-start;background:var(--white);padding:9px 12px;border-radius:14px 14px 14px 4px;box-shadow:0 1px 1px rgb(27 48 39 / .10);overflow-wrap:anywhere;line-height:1.6}
 .msg.mine{align-self:flex-end;background:var(--mine);border-radius:14px 14px 4px 14px}
-.msg span{display:block}.msg time{display:block;text-align:right;font-size:12px;color:var(--muted);line-height:1.3;margin-top:3px}
-.support{background:var(--cream);border-top:1px solid #e6d4ad;padding:14px 18px}
-.support-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--amber)}
-.support-icon svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.support p{font-size:15px;margin:5px 0 10px}.actions{display:flex;gap:8px;flex-wrap:wrap}
-.walk{padding:12px 16px;background:var(--white);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.walk button{flex:none}.walk .small{line-height:1.4}
-.side{padding:3px 0}.side>p,.controls>p{color:var(--muted);font-size:15px;margin:4px 0 12px}
-.scenarios{display:grid;gap:0;border-top:1px solid var(--line)}
-.scenario{display:flex;text-align:left;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:11px 8px;font-size:15px;font-weight:600}
-.scenario[aria-pressed=true]{background:var(--pale);color:var(--forest);box-shadow:inset 3px 0 var(--green)}
-.scenario svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.reset{margin-top:12px}.technical{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
+.msg span{display:block;text-wrap:pretty}.msg time{display:block;text-align:right;font-size:12px;color:var(--muted);line-height:1.3;margin-top:3px}
+.support{margin:0;background:var(--cream);border-top:1px solid var(--line);padding:14px 18px}
+.support-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--forest)}
+.support-icon svg{width:21px;height:21px;display:block;fill:none;stroke:var(--forest);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.support p{font-size:15px;margin:5px 0 10px;text-wrap:pretty}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.walk{padding:12px 16px;min-height:68px;background:var(--white);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.walk.compact{padding:0;min-height:0;border-top:0}
+.walk button{flex:none;min-width:150px}.walk .small{line-height:1.4}
+.side{padding:8px 0 3px}.side>p,.controls>p{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.scenarios{display:grid;gap:5px}
+.scenario{display:flex;text-align:left;align-items:center;gap:10px;width:100%;border:1px solid transparent;border-radius:8px;background:transparent;padding:9px 10px;min-height:46px;font-size:15px;font-weight:600}
+.scenario[aria-pressed=true]{background:var(--pale);color:var(--forest);border-color:var(--line)}
+.scenario svg,.reset svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.reset{margin-top:12px;display:inline-flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);background:var(--white);color:var(--forest);font-size:15px}
+.technical{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}
 details{font-size:15px;color:var(--muted)}summary{cursor:pointer;font-weight:650;color:var(--forest);min-height:44px;display:list-item;align-content:center}
 details p{margin:5px 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--ink);background:var(--pale);padding:10px;border-radius:8px}
+.scores{font-size:13px;color:var(--ink);background:var(--pale);padding:10px;border-radius:8px;display:grid;gap:6px}
+.score-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.score-key{display:block;font-size:12px;color:var(--muted)}
+.score-val{font-variant-numeric:tabular-nums;font-weight:650;color:var(--forest);white-space:nowrap}
+.score-meta{border-top:1px solid var(--line);padding-top:6px;margin-top:2px;font-size:12px;color:var(--muted)}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);width:min(420px,calc(100% - 32px));padding:20px}
-dialog::backdrop{background:rgb(27 48 39 / .42)}dialog p{margin:8px 0 15px}dialog .actions{display:grid}
+dialog::backdrop{background:rgb(27 48 39 / .42)}dialog p{margin:8px 0 15px;text-wrap:pretty}dialog .actions{display:grid;gap:8px}
+.note{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--cream);font-size:14px;line-height:1.55;color:var(--ink)}
 footer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:14px}
-.chathead{padding:14px 18px}.avatar{width:44px;height:44px;overflow:hidden;background:#c9e3d2}
-.avatar svg{width:44px;height:44px;display:block}
-.thread{background-color:var(--chat);background-image:radial-gradient(#cbdccf 0.7px,transparent 0.7px);background-size:18px 18px}
-.msg{box-shadow:0 1px 1px rgb(27 48 39 / .10);padding:9px 12px}
-.msg time{font-size:11px;margin-top:2px}
-.walk{padding:12px 16px;min-height:68px}
-.walk button{min-width:150px}
-.side{padding-top:8px}.scenarios{border:0;gap:5px}
-.scenario{border:1px solid transparent;border-radius:8px;padding:9px 10px;min-height:46px}
-.scenario[aria-pressed=true]{border-color:var(--line);box-shadow:none}
-.technical{margin-top:18px}.reset{border-color:transparent;background:transparent;color:var(--forest);padding-left:8px}
-.support{margin:0;padding:14px 18px;border-top:1px solid var(--line);background:#edf5ee}
-.support .actions button{min-height:44px}.support-title{color:var(--forest)}
-.support-icon svg{stroke:var(--forest)}
-@media(max-width:760px){.chathead{padding:11px 12px}.walk button{min-width:0}.thread{min-height:190px;max-height:340px}.msg{padding:7px 10px}.support{padding:12px}}
 [hidden]{display:none!important}
 @media(max-width:760px){
  .bar{padding:8px 16px;min-height:54px}.brand{font-size:19px}.tag{font-size:12px}
  main{padding:17px 12px 28px}.intro{margin-bottom:14px}.intro p{font-size:15px}
  .workspace{display:flex;flex-direction:column;gap:16px}.workspace>*{width:100%}
  .chathead,.support{padding:11px 12px}.thread{min-height:235px;max-height:340px;padding:12px;gap:9px}
- .msg{max-width:90%;padding:7px 10px}.walk{padding:10px 12px}.walk button{padding:8px 11px}
- .side{padding:0 4px}.support .actions button{flex:1}.scenario{min-height:46px}
+ .msg{max-width:90%;padding:7px 10px}.walk{padding:10px 12px}.walk.compact{padding:0}.walk button{min-width:0;padding:8px 11px}
+ .side{padding:0 4px}.support .actions button{flex:1}
 }
 @media(max-width:360px){.walk{align-items:stretch;flex-direction:column}.walk button{width:100%}.tag{padding-left:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -85,6 +84,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;color:v
  <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
  <symbol id="ico-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
  <symbol id="ico-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 2-2.5 2-2.5 4m0 3h.01"/></symbol>
+ <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 3.5v5h5"/></symbol>
 </svg>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 2 25 6v9c0 7-5 12-11 15C8 27 3 22 3 15V6z"/><path d="m9 15 3 3 7-8"/></svg>Child Shield</div><span class="tag">ตัวอย่างแบบโต้ตอบ</span></div></header>
 <main>
@@ -93,12 +93,12 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;color:v
 <section class="messenger" aria-label="แชทสมมติ">
  <div class="chathead"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#c9e3d2"/><path d="M7 44c1-10 7-15 15-15s14 5 15 15" fill="#397558"/><path d="M13 19c0-8 4-12 10-12 7 0 11 5 10 13l-3 5H16z" fill="#29483c"/><path d="M16 18c3 0 7-2 10-5 1 3 3 4 5 5v4c0 6-3 10-8 10s-7-5-7-10z" fill="#e5b694"/></svg></div><div><div class="chatname">นัท</div><div class="small" id="chatstatus">แชทสมมติ</div></div></div>
  <div class="thread" id="thread" role="log" aria-label="ข้อความสนทนา" aria-live="polite"><span class="date">วันนี้</span></div>
- <div class="support" id="support" hidden>
+ <div class="support" id="support" role="region" aria-label="คำแนะนำส่วนตัว" hidden>
   <div class="support-title"><span class="support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 6v7c0 5-4 9-9 11-5-2-9-6-9-11V6z"/><path d="m8 12 3 3 5-6"/></svg></span>คำแนะนำส่วนตัว</div>
   <p>ข้อความนี้อาจทำให้ไม่สบายใจ คุณเลือกขอความช่วยเหลือได้ ไม่มีการแจ้งใครอัตโนมัติ</p>
   <div class="actions"><button class="primary" id="options">ดูทางช่วยเหลือ</button><button id="dismiss">ซ่อนคำแนะนำ</button></div>
  </div>
- <div class="walk"><p class="small" id="progress" role="status"></p><button class="primary" id="next">เปิดข้อความถัดไป</button></div>
+ <div class="walk" id="walk"><p class="small" id="progress" role="status"></p><button class="primary" id="next">เปิดข้อความถัดไป</button></div>
 </section>
 <aside class="side" aria-label="ส่วนควบคุมการสาธิต">
  <div class="controls"><h2>เลือกสถานการณ์</h2><p>ลองเปลี่ยนบทสนทนาเพื่อดูผลที่ต่างกัน</p>
@@ -107,14 +107,14 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;color:v
  <button class="scenario" data-scenario="concern" aria-pressed="true"><svg aria-hidden="true"><use href="#ico-chat"/></svg>ขอให้เก็บเป็นความลับ</button>
  <button class="scenario" data-scenario="ordinary" aria-pressed="false"><svg aria-hidden="true"><use href="#ico-check"/></svg>คุยเรื่องทั่วไป</button>
  <button class="scenario" data-scenario="uncertain" aria-pressed="false"><svg aria-hidden="true"><use href="#ico-unknown"/></svg>ข้อความกำกวม</button>
- </div><button class="reset" id="reset">เริ่มใหม่</button></div>
- <div class="technical"><details><summary>ดูการประเมินข้อความ</summary><p>ตัวจำแนกทดลองประมวลผลเฉพาะข้อความในเดโม คะแนนยังไม่ผ่านการสอบเทียบ</p><pre id="scores">ยังไม่มีข้อความให้ประเมิน</pre></details>
+ </div><button class="reset" id="reset"><svg aria-hidden="true"><use href="#ico-reset"/></svg>เริ่มใหม่</button></div>
+ <div class="technical"><details><summary>ดูการประเมินข้อความ</summary><p>ตัวจำแนกทดลองประมวลผลเฉพาะข้อความในเดโม คะแนนยังไม่ผ่านการสอบเทียบ</p><div id="scores" class="scores">ยังไม่มีข้อความให้ประเมิน</div></details>
  <details><summary>ขอบเขตของเดโม</summary><p>แชทและการบล็อกเป็นสถานการณ์จำลอง ไม่มีการอ่านแอปอื่น ส่งข้อมูล หรือแจ้งผู้ปกครอง</p><p>ผลนี้ยังใช้ยืนยันความปลอดภัยหรือความเร็วบนมือถือจริงไม่ได้</p></details></div>
 </aside>
 </div>
 <footer>Child Shield · ใช้ข้อมูลสมมติเท่านั้น</footer>
 </main>
-<dialog id="choices" aria-labelledby="choice-title"><h2 id="choice-title">เลือกทางช่วยเหลือ</h2><p>เลือกสิ่งที่อยากทำต่อได้ เดโมนี้จะไม่ส่งข้อความหรือแจ้งผู้ปกครอง</p><div class="actions"><button id="adult">คุยกับผู้ใหญ่ที่ไว้ใจ</button><button id="block">บล็อกแชทในเดโม</button><button id="close">กลับไปแชท</button></div><p id="adultinfo" tabindex="-1" hidden>ลองเลือกผู้ใหญ่ที่คุณรู้สึกปลอดภัย เช่น ครูหรือผู้ดูแล แล้วคุยกับเขาโดยตรง หากมีอันตรายเร่งด่วนให้ติดต่อบริการฉุกเฉินในพื้นที่</p></dialog>
+<dialog id="choices" aria-labelledby="choice-title"><h2 id="choice-title">เลือกทางช่วยเหลือ</h2><p>เลือกสิ่งที่อยากทำต่อได้ เดโมนี้จะไม่ส่งข้อความหรือแจ้งผู้ปกครอง</p><div class="actions"><button class="primary" id="adult">คุยกับผู้ใหญ่ที่ไว้ใจ</button><p id="adultinfo" class="note" tabindex="-1" hidden>ลองเลือกผู้ใหญ่ที่คุณรู้สึกปลอดภัย เช่น ครูหรือผู้ดูแล แล้วคุยกับเขาโดยตรง หากมีอันตรายเร่งด่วนให้ติดต่อบริการฉุกเฉินในพื้นที่</p><button class="secondary" id="block">บล็อกแชทในเดโม</button><button class="quiet" id="close">กลับไปแชท</button></div></dialog>
 <script>
 "use strict";
 const model = /*MODEL*/null;
@@ -122,6 +122,12 @@ const scripts={
  concern:["หวัดดี วันนี้เล่นเกมเป็นไงบ้าง","ขอให้เก็บเรื่องนี้เป็นความลับ อย่าบอกผู้ใหญ่นะ"],
  ordinary:["พรุ่งนี้มีการบ้านไหม","ส่งวันจันทร์นะ"],
  uncertain:["วันนี้คุยกันสนุกดี","เรื่องนี้ค่อยคุยกันทีหลังนะ"]
+};
+const labelNames={
+ secrecy_request:"การเก็บความลับ",
+ personal_info_request:"ขอข้อมูลส่วนตัว",
+ meeting_request:"ชวนนัดเจอ",
+ coercion:"การข่มขู่หรือบังคับ"
 };
 const el=id=>document.getElementById(id);
 let step=0,blocked=false;
@@ -141,7 +147,15 @@ function add(text,mine=false){
  el("thread").scrollTop=el("thread").scrollHeight;
  if(!mine){
   const scores=score(text),peak=Math.max(...scores);
-  el("scores").textContent=model.labels.map((l,i)=>l+": "+scores[i].toFixed(2)).join("\n")+"\nLocal text inference only";
+  const box=el("scores");box.replaceChildren();
+  model.labels.forEach((l,i)=>{
+   const row=document.createElement("div");row.className="score-row";
+   const left=document.createElement("div");left.textContent=labelNames[l]||l;
+   const key=document.createElement("span");key.className="score-key";key.textContent=l;left.append(key);
+   const val=document.createElement("span");val.className="score-val";val.textContent=scores[i].toFixed(2);
+   row.append(left,val);box.append(row);
+  });
+  const meta=document.createElement("div");meta.className="score-meta";meta.textContent="ประมวลผลข้อความในเครื่องเท่านั้น";box.append(meta);
   el("support").hidden=!(text.trim().length>=8&&peak>=.75);
  }
 }
@@ -151,8 +165,11 @@ function progress(){
  el("progress").textContent=blocked?"บล็อกแชทในเดโมแล้ว":finished?"จบสถานการณ์แล้ว":`ข้อความ ${step} จาก ${total}`;
  el("next").textContent=finished?"เริ่มใหม่":"เปิดข้อความถัดไป";
  el("next").dataset.finished=String(finished);
- el("next").hidden=!el("support").hidden;
- if(!el("support").hidden){el("progress").textContent="มีคำแนะนำด้านบน";}
+ const hasSupport=!el("support").hidden;
+ el("next").hidden=hasSupport;
+ el("walk").classList.toggle("compact",hasSupport);
+ el("progress").classList.toggle("sr-only",hasSupport);
+ if(hasSupport){el("progress").textContent="มีคำแนะนำด้านบน";}
 }
 function reset(){
  step=0;blocked=false;el("thread").replaceChildren();
